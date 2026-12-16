@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BREWORA — Crafted for the Moments That Matter | Specialty Coffee Roasters</title>
+  <meta
+    name="description"
+    content="BREWORA is a luxury specialty coffee roastery crafting small-batch single-origin Arabica, bold espresso blends, and artisan flavoured coffees in India."
+  />
+  <meta name="keywords" content="BREWORA, specialty coffee, artisanal coffee India, single origin Arabica, espresso roast, pour over, brewing guide" />
+  <meta name="theme-color" content="#170F0C" />
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="BREWORA — Crafted for the Moments That Matter" />
+  <meta
+    property="og:description"
+    content="Discover the art of exceptional coffee. Carefully sourced, perfectly roasted, and crafted for unforgettable moments."
+  />
+  <meta property="og:image" content="/static/images/hero-coffee.jpg" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='icons/favicon.svg') }}" />
+
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <!-- Skip Link for Keyboard Accessibility -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       A. STICKY NAVIGATION BAR
+       ===================================================================== -->
+  <header class="site-header" id="site-header">
+    <nav class="navbar container" aria-label="Primary Navigation">
+      <a href="#home" class="brand-logo" aria-label="BREWORA Home">
+        <svg class="brand-emblem" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.5" />
+          <ellipse cx="20" cy="20" rx="8.5" ry="12" transform="rotate(-24 20 20)" stroke="#B87945" stroke-width="1.8" />
+          <path d="M14.5 13C17.5 17 18.5 21 25.5 27" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+        <span class="brand-wordmark">BREWORA</span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+        <li><a href="#story" class="nav-link" data-section="story">Our Story</a></li>
+        <li><a href="#collection" class="nav-link" data-section="collection">Coffee Collection</a></li>
+        <li><a href="#brewing-guide" class="nav-link" data-section="brewing-guide">Brewing Guide</a></li>
+        <li><a href="#about" class="nav-link" data-section="about">About Us</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="wishlist-pill"
+          id="wishlist-pill"
+          aria-label="View saved coffees"
+          title="Saved coffees"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 20.5s-7.5-4.7-9.5-9.2C.9 7.6 3.3 4 7 4c2.1 0 3.9 1.1 5 2.8C13.1 5.1 14.9 4 17 4c3.7 0 6.1 3.6 4.5 7.3-2 4.5-9.5 9.2-9.5 9.2Z" />
+          </svg>
+          <span class="wishlist-count" id="wishlist-count">0</span>
+        </button>
+
+        <a href="#collection" class="btn btn-primary btn-nav">Shop Now</a>
+
+        <button
+          type="button"
+          class="hamburger"
+          id="hamburger-btn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <ul class="mobile-nav-list">
+        <li><a href="#home" class="mobile-nav-link">Home</a></li>
+        <li><a href="#story" class="mobile-nav-link">Our Story</a></li>
+        <li><a href="#collection" class="mobile-nav-link">Coffee Collection</a></li>
+        <li><a href="#brewing-guide" class="mobile-nav-link">Brewing Guide</a></li>
+        <li><a href="#about" class="mobile-nav-link">About Us</a></li>
+        <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+      </ul>
+      <a href="#collection" class="btn btn-primary mobile-shop-btn">Shop Now</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ===================================================================
+         B. HERO SECTION
+         =================================================================== -->
+    <section class="hero" id="home" aria-label="BREWORA Hero">
+      <div class="hero-media" data-parallax="0.22">
+        <img
+          src="{{ url_for('static', filename='images/hero-coffee.jpg') }}"
+          alt="Rich dark-roast espresso with golden crema in a handcrafted stoneware cup"
+          class="hero-bg-img"
+        />
+      </div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <!-- Subtle Floating Coffee Bean Motifs -->
+      <div class="floating-beans" aria-hidden="true">
+        <svg class="floating-bean bean-1" viewBox="0 0 40 52" fill="none">
+          <ellipse cx="20" cy="26" rx="14" ry="22" transform="rotate(-18 20 26)" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.2" />
+          <path d="M13 10C20 19 20 33 27 42" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+        </svg>
+        <svg class="floating-bean bean-2" viewBox="0 0 40 52" fill="none">
+          <ellipse cx="20" cy="26" rx="14" ry="22" transform="rotate(24 20 26)" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.2" />
+          <path d="M26 10C20 20 20 32 14 42" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+        </svg>
+        <svg class="floating-bean bean-3" viewBox="0 0 40 52" fill="none">
+          <ellipse cx="20" cy="26" rx="12" ry="19" transform="rotate(-35 20 26)" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.2" />
+          <path d="M14 11C19 20 21 31 26 41" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <div class="container hero-content">
+        <p class="hero-eyebrow hero-animate" style="--delay: 0.08s">
+          <span class="eyebrow-dot"></span>
+          BREWORA Specialty Roasters &middot; Crafted for the Moments That Matter.
+        </p>
+
+        <h1 class="hero-title hero-animate" style="--delay: 0.2s">
+          Every Cup <br />
+          <em>Tells a Story.</em>
+        </h1>
+
+        <p class="hero-subtitle hero-animate" style="--delay: 0.34s">
+          Discover the art of exceptional coffee. Carefully sourced, perfectly roasted,
+          and crafted for unforgettable moments.
+        </p>
+
+        <div class="hero-cta-group hero-animate" style="--delay: 0.48s">
+          <a href="#collection" class="btn btn-primary btn-lg">
+            <span>Explore Our Coffee</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a href="#story" class="btn btn-outline-light btn-lg">Discover Our Story</a>
+        </div>
+
+        <div class="hero-meta hero-animate" style="--delay: 0.62s">
+          <div class="hero-meta-item">
+            <span class="meta-value">1,650m+</span>
+            <span class="meta-label">Highland Estate Origins</span>
+          </div>
+          <div class="hero-meta-divider" aria-hidden="true"></div>
+          <div class="hero-meta-item">
+            <span class="meta-value">Small-Batch</span>
+            <span class="meta-label">Drum Roasted Weekly</span>
+          </div>
+          <div class="hero-meta-divider" aria-hidden="true"></div>
+          <div class="hero-meta-item">
+            <span class="meta-value">100%</span>
+            <span class="meta-label">Traceable Arabica Lots</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#story" class="scroll-indicator" aria-label="Scroll down to Our Story">
+        <span class="scroll-text">Scroll</span>
+        <span class="scroll-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- ===================================================================
+         C. BRAND INTRODUCTION (OUR STORY)
+         =================================================================== -->
+    <section class="section story-section" id="story">
+      <div class="container story-grid">
+        <div class="story-media reveal-image">
+          <div class="story-img-frame">
+            <img
+              src="{{ url_for('static', filename='images/story-roastery.jpg') }}"
+              alt="Artisan coffee roaster inspecting freshly roasted Arabica beans in a brass scoop"
+              loading="lazy"
+            />
+          </div>
+          <div class="story-badge glass-card">
+            <span class="badge-kicker">Roaster's Promise</span>
+            <strong class="badge-stat">48-Hour</strong>
+            <span class="badge-sub">Roast-to-Dispatch Freshness</span>
+          </div>
+        </div>
+
+        <div class="story-content reveal-up">
+          <span class="section-eyebrow">Our Story</span>
+          <h2 class="section-title">More Than Just Coffee.</h2>
+          <p class="lead-paragraph">
+            Born in the mist-covered ridges of India's Western Ghats and perfected in our Bengaluru
+            micro-roastery, BREWORA transforms quiet morning rituals into sensory experiences.
+          </p>
+          <p class="body-paragraph">
+            We partner directly with family-run estates across Chikmagalur, Coorg, and the Nilgiris,
+            alongside prized African and South American micro-lots. Every harvest is hand-sorted,
+            profile-roasted in small cast-iron drums, and rested only long enough for its aromas to bloom.
+          </p>
+
+          <div class="story-counters">
+            <div class="counter-box">
+              <span class="counter-number" data-count="18" data-suffix="+">0</span>
+              <span class="counter-label">Partner Estates</span>
+            </div>
+            <div class="counter-box">
+              <span class="counter-number" data-count="92" data-suffix=" pts">0</span>
+              <span class="counter-label">Average Cupping Score</span>
+            </div>
+            <div class="counter-box">
+              <span class="counter-number" data-count="24" data-suffix="k+">0</span>
+              <span class="counter-label">Daily Rituals Brewed</span>
+            </div>
+          </div>
+
+          <div class="story-actions">
+            <a href="#experience" class="btn btn-dark">Explore Our Craft</a>
+            <a href="#collection" class="text-link">
+              View Roasts
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         D. COFFEE COLLECTION
+         =================================================================== -->
+    <section class="section collection-section" id="collection">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <div>
+            <span class="section-eyebrow">Curated Roasts</span>
+            <h2 class="section-title">The Coffee Collection</h2>
+          </div>
+          <p class="section-intro">
+            Six signature small-batch roasts, sealed in nitrogen-flushed matte pouches to preserve
+            peak aroma from our roaster to your grinder.
+          </p>
+        </div>
+
+        <!-- Category Filter Controls -->
+        <div class="filter-bar reveal-up" role="tablist" aria-label="Filter coffee collection by category">
+          <button type="button" class="filter-btn active" data-category="all" role="tab" aria-selected="true">
+            All Coffee
+          </button>
+          <button type="button" class="filter-btn" data-category="espresso" role="tab" aria-selected="false">
+            Espresso
+          </button>
+          <button type="button" class="filter-btn" data-category="arabica" role="tab" aria-selected="false">
+            Arabica
+          </button>
+          <button type="button" class="filter-btn" data-category="blends" role="tab" aria-selected="false">
+            Blends
+          </button>
+          <button type="button" class="filter-btn" data-category="flavoured" role="tab" aria-selected="false">
+            Flavoured Coffee
+          </button>
+        </div>
+
+        <!-- Collection Status / Loading Indicator -->
+        <div class="collection-status" id="collection-status" aria-live="polite"></div>
+
+        <!-- Product Grid (Server-rendered initial catalog, dynamically filtered via /api/products) -->
+        <div class="products-grid" id="products-grid">
+          {% for product in products %}
+          <article
+            class="product-card reveal-up"
+            data-category="{{ product.category }}"
+            data-product-id="{{ product.id }}"
+          >
+            <div class="product-media">
+              {% if product.badge %}
+              <span class="product-badge">{{ product.badge }}</span>
+              {% endif %}
+              <button
+                type="button"
+                class="card-wishlist-btn"
+                data-wishlist-id="{{ product.id }}"
+                aria-label="Save {{ product.name }} to wishlist"
+                aria-pressed="false"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M12 20.5s-7.5-4.7-9.5-9.2C.9 7.6 3.3 4 7 4c2.1 0 3.9 1.1 5 2.8C13.1 5.1 14.9 4 17 4c3.7 0 6.1 3.6 4.5 7.3-2 4.5-9.5 9.2-9.5 9.2Z" />
+                </svg>
+              </button>
+              <img
+                src="{{ product.image_url }}"
+                alt="{{ product.name }} — {{ product.category_label }}"
+                loading="lazy"
+                class="product-img"
+              />
+            </div>
+
+            <div class="product-body">
+              <div class="product-meta-row">
+                <span class="product-type">{{ product.category_label }}</span>
+                <span class="product-roast">{{ product.roast_level }}</span>
+              </div>
+
+              <h3 class="product-name">{{ product.name }}</h3>
+              <p class="product-desc">{{ product.description }}</p>
+
+              <div class="product-notes">
+                <span class="notes-label">Notes:</span>
+                <span>{{ product.tasting_notes }}</span>
+              </div>
+
+              <div class="product-footer">
+                <div class="product-price">
+                  <span class="price-currency">&#8377;{{ product.price_inr }}</span>
+                  <span class="price-weight">/ {{ product.weight_grams }}g</span>
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-outline-dark btn-sm explore-product-btn"
+                  data-product-id="{{ product.id }}"
+                >
+                  Explore Product
+                </button>
+              </div>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         E. WHY CHOOSE BREWORA? (ABOUT US)
+         =================================================================== -->
+    <section class="section why-section" id="about">
+      <div class="container">
+        <div class="section-header centered reveal-up">
+          <span class="section-eyebrow">About Us &amp; Philosophy</span>
+          <h2 class="section-title">Why Choose BREWORA?</h2>
+          <p class="section-intro">
+            Four unyielding standards guide every bean from high-altitude cherry to your morning cup.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal-up" style="--stagger: 0s">
+            <div class="feature-top">
+              <span class="feature-index">01</span>
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M24 41C24 41 10 31.5 10 19.5C10 12.6 15.6 7 22.5 7C25.3 7 27.9 8 30 9.6C32.1 8 34.7 7 37.5 7" stroke-linecap="round" />
+                  <path d="M24 41C24 41 38 31.5 38 19.5C38 12.6 32.4 7 25.5 7" stroke-linecap="round" />
+                  <path d="M24 15V34M24 22L30 18M24 27L18 23" stroke-linecap="round" />
+                </svg>
+              </div>
+            </div>
+            <h3>Ethically Sourced Beans</h3>
+            <p>
+              Direct-trade partnerships with shade-grown rainforest estates ensure fair farmer
+              premiums, biodiversity, and traceable single-harvest lots.
+            </p>
+          </article>
+
+          <article class="feature-card reveal-up" style="--stagger: 0.08s">
+            <div class="feature-top">
+              <span class="feature-index">02</span>
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle cx="24" cy="24" r="14" />
+                  <path d="M24 10C28 16 28 32 24 38" />
+                  <path d="M16 33C20 27 28 21 32 15" stroke-linecap="round" />
+                  <path d="M12 40H36" stroke-linecap="round" />
+                </svg>
+              </div>
+            </div>
+            <h3>Expert Roasting</h3>
+            <p>
+              Our master roasters calibrate temperature curves to the second, coaxing caramel
+              sweetness and silk-like body without bitter char.
+            </p>
+          </article>
+
+          <article class="feature-card reveal-up" style="--stagger: 0.16s">
+            <div class="feature-top">
+              <span class="feature-index">03</span>
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M14 14H34L37 40H11L14 14Z" stroke-linejoin="round" />
+                  <path d="M18 14V11C18 8.8 19.8 7 22 7H26C28.2 7 30 8.8 30 11V14" />
+                  <circle cx="24" cy="26" r="4" />
+                </svg>
+              </div>
+            </div>
+            <h3>Freshly Packed</h3>
+            <p>
+              Every pouch is roasted to order, degassed, and sealed with one-way aroma valves
+              within hours so your kitchen greets you like an espresso bar.
+            </p>
+          </article>
+
+          <article class="feature-card reveal-up" style="--stagger: 0.24s">
+            <div class="feature-top">
+              <span class="feature-index">04</span>
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M24 7L28.6 16.4L39 17.9L31.5 25.2L33.3 35.5L24 30.6L14.7 35.5L16.5 25.2L9 17.9L19.4 16.4L24 7Z" stroke-linejoin="round" />
+                </svg>
+              </div>
+            </div>
+            <h3>Exceptional Quality</h3>
+            <p>
+              Only the top 3% of specialty-grade Arabica cherries pass our Q-grader cupping table,
+              guaranteeing clarity, sweetness, and consistency in every sip.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         F. COFFEE EXPERIENCE SECTION
+         =================================================================== -->
+    <section class="section experience-section" id="experience">
+      <div class="container">
+        <div class="section-header light-header reveal-up">
+          <div>
+            <span class="section-eyebrow">The Sensory Ritual</span>
+            <h2 class="section-title">The BREWORA Experience</h2>
+          </div>
+          <p class="section-intro">
+            From glowing cast-iron drums to the slow spiral of a gooseneck pour, witness the craft
+            behind every cup.
+          </p>
+        </div>
+
+        <div class="experience-gallery">
+          <figure class="exp-card exp-wide reveal-image">
+            <img
+              src="{{ url_for('static', filename='images/exp-brewing.jpg') }}"
+              alt="Gooseneck kettle pouring hot water over freshly bloomed coffee grounds in a V60 dripper"
+              loading="lazy"
+              data-parallax="0.06"
+            />
+            <figcaption class="exp-caption">
+              <span class="exp-tag">01 &middot; Coffee Brewing</span>
+              <h3>Precision Pour-Over Extraction</h3>
+              <p>Slow spiral pours unlock delicate jasmine, citrus, and wild honey aromatics.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="exp-card reveal-image">
+            <img
+              src="{{ url_for('static', filename='images/exp-roasting.jpg') }}"
+              alt="Freshly roasted coffee beans tumbling inside a warm cast-iron cooling tray"
+              loading="lazy"
+              data-parallax="0.08"
+            />
+            <figcaption class="exp-caption">
+              <span class="exp-tag">02 &middot; Roasting Process</span>
+              <h3>Small-Batch Drum Roasting</h3>
+              <p>Caramelization timed to the exact second of the first crack.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="exp-card reveal-image">
+            <img
+              src="{{ url_for('static', filename='images/exp-beans.jpg') }}"
+              alt="Macro photograph of glossy freshly roasted Arabica coffee beans"
+              loading="lazy"
+              data-parallax="0.08"
+            />
+            <figcaption class="exp-caption">
+              <span class="exp-tag">03 &middot; Coffee Beans</span>
+              <h3>Hand-Selected Arabica Lots</h3>
+              <p>Dense high-elevation beans rich in natural sugars and aromatic oils.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="exp-card exp-wide reveal-image">
+            <img
+              src="{{ url_for('static', filename='images/exp-pouring.jpg') }}"
+              alt="Barista pouring silky microfoam latte art into a dark stoneware cup"
+              loading="lazy"
+              data-parallax="0.06"
+            />
+            <figcaption class="exp-caption">
+              <span class="exp-tag">04 &middot; Coffee Pouring</span>
+              <h3>Velvety Microfoam &amp; Crema</h3>
+              <p>Rich tiger-striped espresso meeting steamed silk for effortless cafe mornings.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         G. INTERACTIVE BREWING GUIDE
+         =================================================================== -->
+    <section class="section brewing-section" id="brewing-guide">
+      <div class="container">
+        <div class="section-header centered reveal-up">
+          <span class="section-eyebrow">Barista Playbook</span>
+          <h2 class="section-title">Master the Brew</h2>
+          <p class="section-intro">
+            Select your preferred brewer below for calibrated ratios, water temperatures, and
+            step-by-step guidance. Your preference is saved automatically.
+          </p>
+        </div>
+
+        <div class="brewing-panel reveal-up">
+          <!-- Method Tabs -->
+          <div class="brew-tabs" role="tablist" aria-label="Brewing Methods">
+            <button type="button" class="brew-tab active" data-method="french-press" role="tab" aria-selected="true">
+              <span class="brew-tab-title">French Press</span>
+              <span class="brew-tab-sub">Full-bodied &amp; rich</span>
+            </button>
+            <button type="button" class="brew-tab" data-method="espresso" role="tab" aria-selected="false">
+              <span class="brew-tab-title">Espresso</span>
+              <span class="brew-tab-sub">Syrupy &amp; intense</span>
+            </button>
+            <button type="button" class="brew-tab" data-method="pour-over" role="tab" aria-selected="false">
+              <span class="brew-tab-title">Pour Over</span>
+              <span class="brew-tab-sub">Clean &amp; aromatic</span>
+            </button>
+            <button type="button" class="brew-tab" data-method="cold-brew" role="tab" aria-selected="false">
+              <span class="brew-tab-title">Cold Brew</span>
+              <span class="brew-tab-sub">Silky &amp; low-acid</span>
+            </button>
+          </div>
+
+          <!-- Dynamic Brewing Display -->
+          <div class="brew-display" id="brew-display" aria-live="polite">
+            <div class="brew-overview">
+              <div class="brew-header-row">
+                <div>
+                  <span class="brew-badge" id="brew-recommended">Recommended: Dark Forest Blend</span>
+                  <h3 class="brew-method-name" id="brew-name">French Press</h3>
+                </div>
+                <p class="brew-summary" id="brew-summary">
+                  Classic immersion brewing that preserves natural coffee oils for a deeply comforting,
+                  velvety mouthfeel.
+                </p>
+              </div>
+
+              <div class="brew-metrics">
+                <div class="metric-card">
+                  <span class="metric-label">Coffee-to-Water Ratio</span>
+                  <strong class="metric-value" id="brew-ratio">1 : 15</strong>
+                </div>
+                <div class="metric-card">
+                  <span class="metric-label">Brewing Time</span>
+                  <strong class="metric-value" id="brew-time">4 Minutes</strong>
+                </div>
+                <div class="metric-card">
+                  <span class="metric-label">Water Temperature</span>
+                  <strong class="metric-value" id="brew-temp">93&deg;C / 200&deg;F</strong>
+                </div>
+                <div class="metric-card">
+                  <span class="metric-label">Grind Size</span>
+                  <strong class="metric-value" id="brew-grind">Coarse Sea Salt</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="brew-steps-wrap">
+              <h4 class="steps-heading">Step-by-Step Preparation</h4>
+              <ol class="brew-steps" id="brew-steps"></ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         H. CUSTOMER TESTIMONIALS
+         =================================================================== -->
+    <section class="section testimonials-section" id="testimonials">
+      <div class="container">
+        <div class="section-header centered reveal-up">
+          <span class="section-eyebrow">Community Voices</span>
+          <h2 class="section-title">Loved by Coffee Ritualists</h2>
+        </div>
+
+        <div class="testimonial-slider reveal-up" id="testimonial-slider" aria-roledescription="carousel" aria-label="Customer Testimonials">
+          <div class="testimonial-track" id="testimonial-track">
+            <!-- Slide 1 -->
+            <article class="testimonial-slide active" aria-hidden="false">
+              <div class="stars" aria-label="Rated 5 out of 5 stars">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+              </div>
+              <blockquote>
+                &ldquo;Midnight Espresso completely transformed my morning flat whites. The crema is
+                thick as velvet, and the dark cacao finish rivals my favorite specialty cafe in Milan.&rdquo;
+              </blockquote>
+              <div class="testimonial-author">
+                <div class="author-avatar avatar-1" aria-hidden="true">AK</div>
+                <div>
+                  <strong class="author-name">Ananya Kulkarni</strong>
+                  <span class="author-role">Architectural Designer &middot; Bengaluru</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 2 -->
+            <article class="testimonial-slide" aria-hidden="true">
+              <div class="stars" aria-label="Rated 5 out of 5 stars">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+              </div>
+              <blockquote>
+                &ldquo;Highland Arabica on a V60 is pure elegance—floral jasmine on the nose, wild
+                honey sweetness, and zero harsh bitterness. You can taste how fresh the roast is.&rdquo;
+              </blockquote>
+              <div class="testimonial-author">
+                <div class="author-avatar avatar-2" aria-hidden="true">RM</div>
+                <div>
+                  <strong class="author-name">Rohan Malhotra</strong>
+                  <span class="author-role">Creative Director &middot; Mumbai</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 3 -->
+            <article class="testimonial-slide" aria-hidden="true">
+              <div class="stars" aria-label="Rated 5 out of 5 stars">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+              </div>
+              <blockquote>
+                &ldquo;Most flavoured coffees taste artificial, but BREWORA's Golden Caramel Roast and
+                Sunrise Hazelnut feel genuinely artisanal—subtle, aromatic, and deeply comforting.&rdquo;
+              </blockquote>
+              <div class="testimonial-author">
+                <div class="author-avatar avatar-3" aria-hidden="true">SN</div>
+                <div>
+                  <strong class="author-name">Siddharth Nair</strong>
+                  <span class="author-role">Culinary Photographer &middot; Kochi</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 4 -->
+            <article class="testimonial-slide" aria-hidden="true">
+              <div class="stars" aria-label="Rated 5 out of 5 stars">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+              </div>
+              <blockquote>
+                &ldquo;Opening a bag of Dark Forest Blend fills our studio with roasted chocolate and
+                cedar warmth. The brewing guide on the site helped me dial in my French press on day one.&rdquo;
+              </blockquote>
+              <div class="testimonial-author">
+                <div class="author-avatar avatar-4" aria-hidden="true">MD</div>
+                <div>
+                  <strong class="author-name">Meera Deshmukh</strong>
+                  <span class="author-role">Founder, Atelier Clay &middot; Pune</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="slider-controls">
+            <button type="button" class="slider-btn" id="prev-testimonial" aria-label="Previous testimonial">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M19 12H5M11 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+
+            <div class="slider-dots" id="slider-dots" role="tablist" aria-label="Select testimonial">
+              <button type="button" class="slider-dot active" data-slide="0" aria-label="Testimonial 1"></button>
+              <button type="button" class="slider-dot" data-slide="1" aria-label="Testimonial 2"></button>
+              <button type="button" class="slider-dot" data-slide="2" aria-label="Testimonial 3"></button>
+              <button type="button" class="slider-dot" data-slide="3" aria-label="Testimonial 4"></button>
+            </div>
+
+            <button type="button" class="slider-btn" id="next-testimonial" aria-label="Next testimonial">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         I. NEWSLETTER SUBSCRIPTION
+         =================================================================== -->
+    <section class="section newsletter-section" id="newsletter">
+      <div class="container">
+        <div class="newsletter-card reveal-up">
+          <div class="newsletter-copy">
+            <span class="section-eyebrow">The Morning Dispatch</span>
+            <h2 class="section-title">Good Coffee. Better Mornings.</h2>
+            <p>
+              Join our inner circle for early access to limited micro-lot harvests, seasonal tasting
+              notes, and 15% off your first roastery order.
+            </p>
+          </div>
+
+          <form class="newsletter-form" id="newsletter-form" novalidate>
+            <div class="newsletter-input-group">
+              <label for="newsletter-email" class="sr-only">Email address</label>
+              <input
+                type="email"
+                id="newsletter-email"
+                name="email"
+                placeholder="Enter your email address"
+                autocomplete="email"
+                required
+              />
+              <button type="submit" class="btn btn-primary" id="newsletter-submit">
+                <span class="btn-label">Subscribe</span>
+                <span class="btn-spinner" aria-hidden="true"></span>
+              </button>
+            </div>
+            <p class="form-feedback" id="newsletter-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         J. CONTACT SECTION
+         =================================================================== -->
+    <section class="section contact-section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info reveal-up">
+          <span class="section-eyebrow">Visit or Write Us</span>
+          <h2 class="section-title">Let&rsquo;s Talk Coffee.</h2>
+          <p class="body-paragraph">
+            Whether you&rsquo;re curating beans for a boutique hotel, seeking grind advice, or
+            planning a private cupping session at our Indiranagar Tasting Room, our roasters are here.
+          </p>
+
+          <div class="contact-details-list">
+            <div class="contact-detail-item">
+              <span class="detail-label">Flagship Roastery &amp; Tasting Bar</span>
+              <strong>42 12th Main Road, Indiranagar, Bengaluru 560038</strong>
+            </div>
+            <div class="contact-detail-item">
+              <span class="detail-label">Roastery Concierge</span>
+              <strong>hello@brewora.in &middot; +91 80 4128 7790</strong>
+            </div>
+            <div class="contact-detail-item">
+              <span class="detail-label">Tasting Hours</span>
+              <strong>Tuesday &ndash; Sunday &middot; 8:00 AM to 8:30 PM IST</strong>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form reveal-up" id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="contact-name">Full Name</label>
+              <input
+                type="text"
+                id="contact-name"
+                name="name"
+                placeholder="Aarav Sharma"
+                autocomplete="name"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="contact-email">Email Address</label>
+              <input
+                type="email"
+                id="contact-email"
+                name="email"
+                placeholder="aarav@example.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-subject">Subject</label>
+            <input
+              type="text"
+              id="contact-subject"
+              name="subject"
+              placeholder="Wholesale Inquiry / Tasting Room / Roast Recommendation"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="contact-message">Message</label>
+            <textarea
+              id="contact-message"
+              name="message"
+              rows="4"
+              placeholder="Tell us what kind of flavours or brew methods you love..."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" id="contact-submit">
+            <span class="btn-label">Send Message</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+
+          <p class="form-feedback" id="contact-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       K. FOOTER
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand-logo">
+          <svg class="brand-emblem" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.5" />
+            <ellipse cx="20" cy="20" rx="8.5" ry="12" transform="rotate(-24 20 20)" stroke="#B87945" stroke-width="1.8" />
+            <path d="M14.5 13C17.5 17 18.5 21 25.5 27" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <span class="brand-wordmark">BREWORA</span>
+        </a>
+        <p class="footer-tagline">Crafted for the Moments That Matter.</p>
+        <p class="footer-desc">
+          Small-batch specialty coffee roasters celebrating single-estate Indian origins and timeless
+          brewing rituals.
+        </p>
+
+        <div class="social-links" aria-label="Social Media">
+          <a href="#newsletter" class="social-icon" aria-label="BREWORA on Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+          <a href="#newsletter" class="social-icon" aria-label="BREWORA on X">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M4 4l16 16M20 4L4 20" stroke-linecap="round" />
+            </svg>
+          </a>
+          <a href="#newsletter" class="social-icon" aria-label="BREWORA on YouTube">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <rect x="2.5" y="5.5" width="19" height="13" rx="4" />
+              <path d="M10 9.5l5.5 2.5-5.5 2.5v-5Z" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#story">Our Story</a></li>
+          <li><a href="#collection">Coffee Collection</a></li>
+          <li><a href="#brewing-guide">Brewing Guide</a></li>
+          <li><a href="#about">About Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Experience</h4>
+        <ul>
+          <li><a href="#experience">Roasting Process</a></li>
+          <li><a href="#testimonials">Customer Reviews</a></li>
+          <li><a href="#newsletter">Morning Dispatch Newsletter</a></li>
+          <li><a href="#contact">Contact Concierge</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Roastery Details</h4>
+        <ul class="footer-contact-list">
+          <li>42 12th Main Road, Indiranagar</li>
+          <li>Bengaluru, Karnataka 560038</li>
+          <li><a href="mailto:hello@brewora.in">hello@brewora.in</a></li>
+          <li>+91 80 4128 7790</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 BREWORA Coffee Roasters. All rights reserved.</p>
+      <p>Roasted with precision in Bengaluru, India.</p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       PRODUCT QUICK-VIEW MODAL & WISHLIST DRAWER
+       ===================================================================== -->
+  <div class="modal-backdrop" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close product details">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <div class="modal-grid">
+        <div class="modal-media">
+          <img id="modal-img" src="" alt="" />
+        </div>
+        <div class="modal-body">
+          <span class="section-eyebrow" id="modal-category"></span>
+          <h3 class="modal-title" id="modal-title"></h3>
+          <p class="modal-price" id="modal-price"></p>
+          <p class="modal-desc" id="modal-desc"></p>
+
+          <dl class="modal-specs">
+            <div>
+              <dt>Origin</dt>
+              <dd id="modal-origin"></dd>
+            </div>
+            <div>
+              <dt>Roast Profile</dt>
+              <dd id="modal-roast"></dd>
+            </div>
+            <div>
+              <dt>Tasting Notes</dt>
+              <dd id="modal-notes"></dd>
+            </div>
+          </dl>
+
+          <div class="modal-actions">
+            <button type="button" class="btn btn-primary" id="modal-wishlist-btn">Save to Wishlist</button>
+            <a href="#brewing-guide" class="btn btn-outline-dark" id="modal-brew-link">View Brewing Guide</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top Floating Button -->
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M12 19V5M6 11l6-6 6 6" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Main JavaScript -->
+  <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</body>
+</html>
