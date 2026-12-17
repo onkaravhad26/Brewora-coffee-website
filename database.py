@@ -13,7 +13,8 @@ import sqlite3
 from datetime import datetime, timezone
 
 # Store the SQLite database file inside the BREWORA project directory
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE_DIR = os.environ.get("DATABASE_DIR", "/app/data")
+os.makedirs(BASE_DIR, exist_ok=True)
 DATABASE_PATH = os.path.join(BASE_DIR, "brewora.db")
 
 
