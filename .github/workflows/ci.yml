@@ -1,0 +1,11 @@
+name: BREWORA CI
+
+on: push
+
+jobs:
+  first-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print message
+        run: echo "BREWORA pipeline is running!"
