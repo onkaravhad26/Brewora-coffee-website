@@ -1,6 +1,11 @@
 name: BREWORA CI
 
-on: push
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 9 * * *'
 
 jobs:
   first-job:
