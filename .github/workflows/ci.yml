@@ -8,9 +8,29 @@ on:
     - cron: '0 9 * * *'
 
 jobs:
-  first-job:
+  build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Print message
-        run: echo "BREWORA pipeline is running!"
+      - name: Build application
+        run: echo "Build successful"
+
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test application
+        run: echo "Testing successful"
+
+  quality:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Quality check
+        run: echo "Quality check successful"
+
+  deploy:
+    needs: [test, quality]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy application
+        run: echo "Deployment successful"
