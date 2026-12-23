@@ -15,10 +15,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Display application details
-        run: |
-          echo "Application: $APP_NAME"
-          echo "Version: $APP_VERSION"
+    - name: Run only on main branch
+      if: github.ref == 'refs/heads/main'
+      run: echo "Running on main branch"
 
   test:
     needs: build
@@ -36,7 +35,9 @@ jobs:
 
   deploy:
     needs: [test, quality]
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - name: Deployment
         run: echo "Deployment successful"
+        
