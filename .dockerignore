@@ -1,2 +1,9 @@
-__pychache__/
-*.pyc
+.git/
+__pycache__/
+*.py[cod]
+.env
+.venv/
+venv/
+*.db
+*.db-*
+*.db.*
