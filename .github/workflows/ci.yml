@@ -15,9 +15,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - name: Run only on main branch
-      if: github.ref == 'refs/heads/main'
-      run: echo "Running on main branch"
+      - name: Run only on main branch
+        if: github.ref == 'refs/heads/main'
+        run: echo "Running on main branch"
 
   test:
     needs: build
