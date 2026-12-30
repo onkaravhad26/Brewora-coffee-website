@@ -25,6 +25,13 @@ pipeline {
             }
         }
 
+        stage('Check Compose') {
+            steps {
+                 bat 'docker compose version'
+                bat 'where docker'
+            }
+        }
+
 
         stage('Deploy BREWORA') {
             steps {
