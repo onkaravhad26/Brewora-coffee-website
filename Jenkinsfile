@@ -25,6 +25,15 @@ pipeline {
             }
         }
 
+
+        stage('Deploy BREWORA') {
+            steps {
+                echo 'Deploying BREWORA using Docker Compose'
+                bat 'docker compose -p brewora -f "E:\\ONKAR\\anti gravity\\coffee website\\BREWORA\\docker-compose.yml" up -d --build --no-deps web'
+            }
+        }
+
+
     }
 
     post {
