@@ -25,19 +25,13 @@ pipeline {
             }
         }
 
-        stage('Check Compose') {
-            steps {
-                 bat 'docker compose version'
-                bat 'where docker'
-            }
-        }
+        
 
 
         stage('Deploy BREWORA') {
             steps {
                 echo 'Deploying BREWORA using Docker Compose'
-                bat 'docker compose -p brewora -f "E:\\ONKAR\\anti gravity\\coffee website\\BREWORA\\docker-compose.yml" up -d --build --no-deps web'
-            }
+                bat '"C:\\Users\\Subhash\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker-compose.exe" -p brewora -f "E:\\ONKAR\\anti gravity\\coffee website\\BREWORA\\docker-compose.yml" up -d --build --no-deps web'            }
         }
 
 
