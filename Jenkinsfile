@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -14,6 +15,13 @@ pipeline {
             steps {
                 echo 'Building BREWORA Docker image'
                 bat 'docker build -t brewora-web .'
+            }
+        }
+
+        stage('Test Application') {
+            steps {
+                echo 'Testing BREWORA Python files'
+                bat 'docker run --rm brewora-web python -m py_compile app.py database.py'
             }
         }
 
